@@ -62,6 +62,11 @@ export function Equipment({ onSelectSlot }: EquipmentProps) {
             onSelectSlot(slot.id);
           }}
         >
+          {/* larger invisible hit area */}
+          <mesh position={[0, 0.7, 0]} visible={false}>
+            <boxGeometry args={[1.4, 1.6, 2.4]} />
+            <meshBasicMaterial />
+          </mesh>
           <mesh position={[0, 0.15, 0]} castShadow>
             <boxGeometry args={[1.1, 0.2, 2.2]} />
             <meshStandardMaterial color="#90A4AE" />
@@ -88,6 +93,10 @@ export function Equipment({ onSelectSlot }: EquipmentProps) {
             onSelectSlot(slot.id);
           }}
         >
+          <mesh position={[0, 0.7, 0]} visible={false}>
+            <boxGeometry args={[1.2, 1.5, 2]} />
+            <meshBasicMaterial />
+          </mesh>
           <mesh position={[0, 0.45, 0]} castShadow>
             <boxGeometry args={[0.7, 0.18, 1.6]} />
             <meshStandardMaterial color="#EF9A9A" />
@@ -114,6 +123,10 @@ export function Equipment({ onSelectSlot }: EquipmentProps) {
             onSelectSlot(slot.id);
           }}
         >
+          <mesh position={[0, 1, 0]} visible={false}>
+            <boxGeometry args={[1.6, 2.2, 1.2]} />
+            <meshBasicMaterial />
+          </mesh>
           <mesh position={[-0.55, 1.1, 0]}>
             <boxGeometry args={[0.12, 2.2, 0.12]} />
             <meshStandardMaterial color="#90A4AE" />
@@ -139,18 +152,23 @@ export function Equipment({ onSelectSlot }: EquipmentProps) {
 
       {/* Mats */}
       {SLOTS.filter((s) => s.kind === "mat").map((slot) => (
-        <mesh
+        <group
           key={slot.id}
-          position={[slot.position[0], 0.03, slot.position[2]]}
-          rotation={[-Math.PI / 2, 0, 0]}
+          position={[slot.position[0], 0, slot.position[2]]}
           onClick={(e) => {
             e.stopPropagation();
             onSelectSlot(slot.id);
           }}
         >
-          <planeGeometry args={[1.8, 1.1]} />
-          <meshStandardMaterial color="#80CBC4" />
-        </mesh>
+          <mesh position={[0, 0.4, 0]} visible={false}>
+            <boxGeometry args={[2, 0.8, 1.4]} />
+            <meshBasicMaterial />
+          </mesh>
+          <mesh position={[0, 0.03, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+            <planeGeometry args={[1.8, 1.1]} />
+            <meshStandardMaterial color="#80CBC4" />
+          </mesh>
+        </group>
       ))}
 
       {/* Vending machine */}

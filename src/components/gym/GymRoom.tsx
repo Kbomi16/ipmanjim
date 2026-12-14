@@ -32,7 +32,13 @@ export function GymRoom({ roomId }: GymRoomProps) {
   const [pose, setPose] = useState<Pose>("stand");
   const [isMobile, setIsMobile] = useState(false);
   const { squatTotal, online } = useOnlineStats();
-  const { addRep } = useRepBatcher();
+  const [localSquat, setLocalSquat] = useState<number | null>(null);
+  const displaySquat = localSquat ?? squatTotal;
+  const { addRep } = useRepBatcher((total) => setLocalSquat(total));
+
+  useEffect(() => {
+    setLocalSquat(null);
+  }, [squatTotal]);
 
   useEffect(() => {
     setSession(ensureSession());
@@ -125,7 +131,7 @@ export function GymRoom({ roomId }: GymRoomProps) {
         nickname={session.nickname}
         peerCount={peerCount}
         restingCount={restingCount}
-        squatTotal={squatTotal}
+        squatTotal={displaySquat}
         channelActive={active}
         onReaction={sendReaction}
         onRest={() => void onRest()}

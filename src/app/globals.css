@@ -130,10 +130,12 @@ button {
 
 .landing-tagline {
   margin: 0 auto 1.5rem;
-  max-width: 28ch;
+  max-width: 22rem;
   color: var(--muted);
   font-size: 1.02rem;
   line-height: 1.55;
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 
 .landing-stats {
@@ -359,11 +361,9 @@ button {
 
 .reaction-bar {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.4rem;
-  overflow-x: auto;
-  padding-bottom: 0.15rem;
   max-width: 100%;
-  scrollbar-width: thin;
 }
 
 .reaction-btn {
